@@ -15,21 +15,21 @@ const views = [
     label: "Threads",
     caption: "An agent asks before it reads, writes or runs.",
     src: "/images/app-thread.png",
-    alt: "RustCode thread view: a fix from the agent, a pending approval prompt and the thread's properties panel",
+    alt: "RustCode thread view in dark mode: an agent reply rendered as a Smart UI dashboard of merge traffic, beside the Thread info panel",
   },
   {
     key: "dashboard",
     label: "Dashboard",
     caption: "Spend, tokens and turns across every harness.",
     src: "/images/app-dashboard.png",
-    alt: "RustCode dashboard with spend, turns, an activity heatmap, models and harness usage",
+    alt: "RustCode dashboard in dark mode with spend, turns, an activity heatmap, models and harness usage",
   },
   {
     key: "jobs",
-    label: "Jobs",
+    label: "Loops",
     caption: "Scheduled agents that run on any of your machines.",
     src: "/images/app-jobs.png",
-    alt: "RustCode Jobs page listing scheduled agent jobs such as CI watch and a dependency audit",
+    alt: "RustCode Loops page listing scheduled agent loops such as CI watch and a dependency audit",
   },
 ] as const;
 
