@@ -348,7 +348,7 @@ export default async function Home() {
               </Window>
             </Card>
             <Card
-              title="Scheduled jobs"
+              title="Scheduled loops"
               body="Agents that run on a schedule, on any of your paired machines."
             >
               <div className="mx-shot is-left">
