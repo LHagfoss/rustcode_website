@@ -75,9 +75,9 @@ ADE and the installed, optional `rustcode` terminal harness.
 ## Evidence on Hand
 
 - Real screenshots: `public/images/app-{thread,dashboard,jobs}.png`
-  (3024×1716, captured from the desktop app's mock window:
+  (2880×1800, captured from the desktop app's mock window:
   `bun run mock-window open` in `apps/desktop` of the main repo),
-  `public/images/tui.png` (1078×838, real terminal capture; the README's readme-tui.png is a desktop screenshot), `public/images/rustcode-logo.png`.
+  `public/images/tui.png` (2400×1800, real terminal capture; the README's readme-tui.png is a desktop screenshot), `public/images/rustcode-logo.png`.
 - Live data: GitHub releases/changelog (header version chip), Vercel page views.
 - Absences that must not be fabricated: no testimonials, no customer logos, no
   pricing, no benchmarks, no usage numbers.
