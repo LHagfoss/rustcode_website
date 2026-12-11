@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import appDashboard from "../../public/images/app-dashboard.png";
+import appJobs from "../../public/images/app-jobs.png";
+import tuiCard from "../../public/images/tui-card.png";
 import { AppShowcase } from "./app-showcase";
 import { HarnessIcon, type HarnessId } from "./harness-icons";
 import { InstallBox } from "./install-box";
@@ -281,10 +284,9 @@ export default async function Home() {
             >
               <div className="mx-shot is-fit">
                 <Image
-                  src="/images/tui-card.png"
+                  src={tuiCard}
                   alt=""
-                  width={640}
-                  height={480}
+                  quality={90}
                   sizes="(min-width: 1240px) 380px, 90vw"
                 />
               </div>
@@ -353,10 +355,9 @@ export default async function Home() {
             >
               <div className="mx-shot is-left">
                 <Image
-                  src="/images/app-jobs.png"
+                  src={appJobs}
                   alt=""
-                  width={3024}
-                  height={1716}
+                  quality={90}
                   sizes="(min-width: 1240px) 760px, 180vw"
                 />
               </div>
@@ -486,10 +487,9 @@ export default async function Home() {
             >
               <div className="mx-shot is-left">
                 <Image
-                  src="/images/app-dashboard.png"
+                  src={appDashboard}
                   alt=""
-                  width={3024}
-                  height={1716}
+                  quality={90}
                   sizes="(min-width: 1240px) 760px, 180vw"
                 />
               </div>

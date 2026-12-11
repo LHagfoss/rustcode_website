@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import appThread from "../../../public/images/app-thread.png";
+import tui from "../../../public/images/tui.png";
 import { CtaBlock } from "../cta";
 import { FeatureCard } from "../feature-card";
 import { InstallBox } from "../install-box";
@@ -114,10 +116,9 @@ export default async function TuiPage() {
           <figure className="hero-shot">
             <div className="shot-frame">
               <Image
-                src="/images/tui.png"
+                src={tui}
                 alt="The rustcode terminal UI finishing a thread: the pull request merged and the worktree cleaned up"
-                width={1200}
-                height={900}
+                quality={90}
                 sizes="(min-width: 1280px) 1240px, 100vw"
                 priority
               />
@@ -232,10 +233,9 @@ export default async function TuiPage() {
             <Link className="product-card" href="/">
               <div className="product-media">
                 <Image
-                  src="/images/app-thread.png"
+                  src={appThread}
                   alt=""
-                  width={3024}
-                  height={1716}
+                  quality={90}
                   sizes="(min-width: 860px) 540px, 100vw"
                 />
               </div>
@@ -252,10 +252,9 @@ export default async function TuiPage() {
             <article className="product-card" aria-current="page">
               <div className="product-media">
                 <Image
-                  src="/images/tui.png"
+                  src={tui}
                   alt=""
-                  width={1200}
-                  height={900}
+                  quality={90}
                   sizes="(min-width: 860px) 540px, 100vw"
                 />
               </div>

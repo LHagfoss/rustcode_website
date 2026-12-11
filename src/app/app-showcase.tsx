@@ -8,28 +8,31 @@ import {
   useRef,
   useState,
 } from "react";
+import appDashboard from "../../public/images/app-dashboard.png";
+import appJobs from "../../public/images/app-jobs.png";
+import appThread from "../../public/images/app-thread.png";
 
 const views = [
   {
     key: "threads",
     label: "Threads",
     caption: "An agent asks before it reads, writes or runs.",
-    src: "/images/app-thread.png",
-    alt: "RustCode thread view in dark mode: an agent reply rendered as a Smart UI dashboard of merge traffic, beside the Thread info panel",
+    src: appThread,
+    alt: "RustCode thread view in dark mode: an agent reply rendered as a Smart UI dashboard of merge traffic, next to a sidebar of threads grouped by project",
   },
   {
     key: "dashboard",
     label: "Dashboard",
     caption: "Spend, tokens and turns across every harness.",
-    src: "/images/app-dashboard.png",
+    src: appDashboard,
     alt: "RustCode dashboard in dark mode with spend, turns, an activity heatmap, models and harness usage",
   },
   {
     key: "jobs",
     label: "Loops",
     caption: "Scheduled agents that run on any of your machines.",
-    src: "/images/app-jobs.png",
-    alt: "RustCode Loops page listing scheduled agent loops such as CI watch and a dependency audit",
+    src: appJobs,
+    alt: "RustCode Loops page: six active loops with their last result and next run",
   },
 ] as const;
 
@@ -136,8 +139,7 @@ export function AppShowcase() {
                   ? "out"
                   : undefined
             }
-            width={3024}
-            height={1716}
+            quality={90}
             sizes="(min-width: 1240px) 1180px, 100vw"
             priority={index === 0}
           />

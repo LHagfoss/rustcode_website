@@ -12,6 +12,14 @@ const INSTALLER_BASE =
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // The images are UI screenshots: small text goes soft at the default WebP
+  // quality of 75. AVIF keeps full colour resolution, and 2400 is the hero's
+  // 1180px column on a 2x screen, so it is not rescaled from 3840.
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [90],
+    deviceSizes: [640, 828, 1080, 1280, 1920, 2400, 2880],
+  },
   async redirects() {
     return ["install.sh", "install.ps1"].map((file) => ({
       source: `/${file}`,
