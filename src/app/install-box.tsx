@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 
 type Installer = {
   id: string;
@@ -36,12 +36,6 @@ export function InstallBox({
   anchor?: string;
 }) {
   const [active, setActive] = useState(0);
-  useEffect(() => {
-    const platform = navigator.userAgent;
-    if (/Windows/i.test(platform)) setActive(2);
-    else if (/Linux/i.test(platform) && !/Android/i.test(platform))
-      setActive(1);
-  }, []);
   const [copied, setCopied] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const uid = useId();

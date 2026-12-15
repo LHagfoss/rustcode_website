@@ -11,6 +11,7 @@ import {
 import appDashboard from "../../public/images/app-dashboard.png";
 import appJobs from "../../public/images/app-jobs.png";
 import appThread from "../../public/images/app-thread.png";
+import { ThreadActivity } from "./thread-activity";
 
 const views = [
   {
@@ -38,9 +39,15 @@ const views = [
 
 // How long each view stays up while the showcase advances on its own, and
 // how long the switch between two views takes.
-const CYCLE_MS = 7000;
+const CYCLE_MS = 12000;
 const SWAP_MS = 700;
 
+// The hero's app window: real screenshots of RustCode, switched with tabs.
+// A small dock floats over the bottom of the window: a dot per view, the
+// active one stretched into a pill whose fill is the timer. When the fill's
+// animation ends the next view comes in, so hovering the window (or
+// scrolling it out of view) pauses both. Picking a tab stops the auto-advance; reduced motion
+// never starts it.
 export function AppShowcase() {
   const rootRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
@@ -48,6 +55,7 @@ export function AppShowcase() {
   const [previous, setPrevious] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
 
@@ -95,15 +103,18 @@ export function AppShowcase() {
     pick((active + step + views.length) % views.length);
   }
 
-  const running = auto && !hovered && onScreen;
+  const running = auto && !paused && !hovered && onScreen;
 
   return (
     <div
       ref={rootRef}
       className="showcase"
       data-tilt
-      onPointerEnter={() => setHovered(true)}
+      onPointerEnter={(e) => setHovered(e.pointerType === "mouse")}
       onPointerLeave={() => setHovered(false)}
+      onFocusCapture={(e) => {
+        if (e.target.closest(".thread-activity")) setPaused(true);
+      }}
       style={
         {
           "--cycle": `${CYCLE_MS}ms`,
@@ -135,9 +146,31 @@ export function AppShowcase() {
             }
             quality={90}
             sizes="(min-width: 1240px) 1180px, 100vw"
+            priority={index === 0}
           />
         ))}
+        {active === 0 && (
+          <ThreadActivity playing={auto && !paused && onScreen} />
+        )}
       </figure>
+      {auto && (
+        <button
+          type="button"
+          className="activity-toggle"
+          aria-label={paused ? "Play preview" : "Pause preview"}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 2l10 6-10 6z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 2h3v12H3zm7 0h3v12h-3z" />
+            </svg>
+          )}
+        </button>
+      )}
       <div
         className="showcase-dock"
         role="tablist"
@@ -158,6 +191,9 @@ export function AppShowcase() {
             aria-controls="showcase-panel"
             aria-label={`${view.label}: ${view.caption}`}
             tabIndex={index === active ? 0 : -1}
+            style={
+              { "--w": `${view.label.length * 7 + 36}px` } as CSSProperties
+            }
             onClick={() => pick(index)}
           >
             {index === active && auto && (
