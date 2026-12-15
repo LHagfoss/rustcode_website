@@ -2,10 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import appDashboard from "../../public/images/app-dashboard.png";
-import appJobs from "../../public/images/app-jobs.png";
 import tuiCard from "../../public/images/tui-card.png";
 import { AppShowcase } from "./app-showcase";
-import { HarnessIcon, type HarnessId } from "./harness-icons";
+
 import { InstallBox } from "./install-box";
 import { getReleases, type Release } from "./releases";
 import {
@@ -17,6 +16,7 @@ import {
   siteUrl,
 } from "./site";
 import { SiteFrame } from "./site-shell";
+import { AgentPicker, ThreadDemo } from "./thread-demo";
 export const revalidate = 900;
 const structuredData = {
   "@context": "https://schema.org",
@@ -64,15 +64,6 @@ const structuredData = {
     },
   ],
 };
-
-const harnesses: { id: HarnessId; name: string; tag: string }[] = [
-  { id: "claude", name: "Claude Code", tag: "Anthropic" },
-  { id: "codex", name: "Codex", tag: "OpenAI" },
-  { id: "gemini", name: "Gemini CLI", tag: "Google" },
-  { id: "opencode", name: "OpenCode", tag: "Open source" },
-  { id: "pi", name: "Pi", tag: "Open source" },
-  { id: "rustcode", name: "RustCode", tag: "Built in" },
-];
 
 type CardLink = { href: string; label: string; external?: boolean };
 
@@ -174,24 +165,24 @@ export default async function Home() {
 
       <section className="cx-hero" aria-labelledby="hero-title">
         <div className="container">
-          <p className="cx-eyebrow" data-rise>
-            Agentic development environment
-          </p>
           <h1
             id="hero-title"
             className="cx-hero-title"
             data-rise
             style={{ "--d": "60ms" } as CSSProperties}
           >
-            Every coding agent, one window
+            Every coding agent.
+            <br />
+            <span>One window.</span>
           </h1>
           <p
             className="cx-hero-sub"
             data-rise
             style={{ "--d": "120ms" } as CSSProperties}
           >
-            Run Claude Code, Codex and more side by side, open source and
-            local-first.
+            Run Claude Code, Codex, Gemini CLI and more in parallel.
+            <br />
+            Open source. Local-first.
           </p>
           <div
             className="cx-actions"
@@ -216,9 +207,7 @@ export default async function Home() {
           data-rise
           style={{ "--d": "300ms" } as CSSProperties}
         >
-          <div className="cx-stage">
-            <AppShowcase />
-          </div>
+          <ThreadDemo />
         </div>
       </section>
 
@@ -226,57 +215,11 @@ export default async function Home() {
         <div className="container">
           <SectionHead
             id="harness-title"
-            title="Bring your own harness"
+            title="Choose your coding agent"
             sub="Sign in to the agents you already pay for. RustCode doesn't resell tokens."
           />
-          <div className="cx-grid" data-reveal data-stagger>
-            <Card
-              title="Six harnesses"
-              body="Claude Code, Codex, Gemini CLI, OpenCode, Pi and our own, behind one composer."
-            >
-              <Window title="New thread">
-                <ul className="mx-pick">
-                  {harnesses.map((h, index) => (
-                    <li key={h.id} data-on={index === 0 || undefined}>
-                      <span className="mx-icon">
-                        <HarnessIcon id={h.id} />
-                      </span>
-                      {h.name}
-                      <small>{h.tag}</small>
-                    </li>
-                  ))}
-                </ul>
-              </Window>
-            </Card>
-            <Card
-              title="Model and effort per thread"
-              body="Pick the harness, model and reasoning effort for each thread, not once for the app."
-            >
-              <Window title="Threads">
-                <ul className="mx-rows">
-                  <li>
-                    <span className="mx-dot is-run" />
-                    Add release feed
-                    <small>Claude Code · high</small>
-                  </li>
-                  <li>
-                    <span className="mx-dot is-wait" />
-                    Fix Windows installer
-                    <small>Codex · medium</small>
-                  </li>
-                  <li>
-                    <span className="mx-dot is-ok" />
-                    Write changelog page
-                    <small>RustCode · low</small>
-                  </li>
-                  <li className="is-dim">
-                    <span className="mx-dot" />
-                    Audit dependencies
-                    <small>Gemini CLI · low</small>
-                  </li>
-                </ul>
-              </Window>
-            </Card>
+          <div className="cx-grid harness-grid">
+            <AgentPicker />
             <Card
               title="Desktop or terminal"
               body="The same threads in the desktop app or in the rustcode terminal UI."
@@ -302,66 +245,22 @@ export default async function Home() {
             title="Run agents in parallel"
             sub="Each thread gets its own git worktree, so parallel work never lands in the same checkout."
           />
-          <div className="cx-grid" data-reveal data-stagger>
-            <Card
-              title="One worktree per thread"
-              body="Branches stay apart until you merge them. Nothing collides on disk."
-            >
-              <Window title="Worktrees">
-                <ul className="mx-rows is-mono">
-                  <li>
-                    ⎇ wt/release-feed<small>+128 −14</small>
-                  </li>
-                  <li>
-                    ⎇ wt/win-installer<small>+42 −9</small>
-                  </li>
-                  <li>
-                    ⎇ wt/changelog<small>+77 −0</small>
-                  </li>
-                  <li className="is-dim">
-                    ⎇ main<small>clean</small>
-                  </li>
-                </ul>
-              </Window>
-            </Card>
-            <Card
-              title="Threads that start threads"
-              body="An agent can fan a task out, start other threads and message them as they work."
-            >
-              <Window title="Plan the 1.0 release">
-                <p className="mx-label">Started 3 threads</p>
-                <ul className="mx-rows">
-                  <li>
-                    <span className="mx-dot is-run" />
-                    Draft release notes
-                    <small>Writing</small>
-                  </li>
-                  <li>
-                    <span className="mx-dot is-run" />
-                    Bump versions
-                    <small>Editing</small>
-                  </li>
-                  <li>
-                    <span className="mx-dot is-ok" />
-                    Smoke-test installers
-                    <small>Done</small>
-                  </li>
-                </ul>
-              </Window>
-            </Card>
-            <Card
-              title="Scheduled loops"
-              body="Agents that run on a schedule, on any of your paired machines."
-            >
-              <div className="mx-shot is-left">
-                <Image
-                  src={appJobs}
-                  alt=""
-                  quality={90}
-                  sizes="(min-width: 1240px) 760px, 180vw"
-                />
-              </div>
-            </Card>
+          <div className="cx-stage">
+            <AppShowcase />
+          </div>
+          <div className="parallel-notes">
+            <p>
+              <b>Separate worktrees</b>Give each thread its own branch and
+              checkout.
+            </p>
+            <p>
+              <b>Delegate work</b>Start related threads from a single
+              conversation.
+            </p>
+            <p>
+              <b>Scheduled loops</b>Run recurring tasks on a schedule or an
+              event.
+            </p>
           </div>
         </div>
       </section>
@@ -450,7 +349,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="cx-sec" aria-labelledby="open-title">
+      <section className="cx-sec local-first" aria-labelledby="open-title">
         <div className="container">
           <SectionHead
             id="open-title"
@@ -535,7 +434,7 @@ export default async function Home() {
         <div className="container">
           <SectionHead
             id="cta-title"
-            title="Try RustCode now"
+            title="Install RustCode"
             sub="Free and open source. Sign in to the harnesses you already use."
           />
           <div className="cx-stage is-install" data-reveal>

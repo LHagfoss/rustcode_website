@@ -41,12 +41,6 @@ const views = [
 const CYCLE_MS = 7000;
 const SWAP_MS = 700;
 
-// The hero's app window: real screenshots of RustCode, switched with tabs.
-// A small dock floats over the bottom of the window: a dot per view, the
-// active one stretched into a pill whose fill is the timer. When the fill's
-// animation ends the next view comes in, so hovering the window (or
-// scrolling it out of view) pauses both. Picking a tab stops the auto-advance; reduced motion
-// never starts it.
 export function AppShowcase() {
   const rootRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
@@ -141,7 +135,6 @@ export function AppShowcase() {
             }
             quality={90}
             sizes="(min-width: 1240px) 1180px, 100vw"
-            priority={index === 0}
           />
         ))}
       </figure>
@@ -165,9 +158,6 @@ export function AppShowcase() {
             aria-controls="showcase-panel"
             aria-label={`${view.label}: ${view.caption}`}
             tabIndex={index === active ? 0 : -1}
-            style={
-              { "--w": `${view.label.length * 7 + 36}px` } as CSSProperties
-            }
             onClick={() => pick(index)}
           >
             {index === active && auto && (
