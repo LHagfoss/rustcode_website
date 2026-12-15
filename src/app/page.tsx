@@ -190,8 +190,8 @@ export default async function Home() {
             data-rise
             style={{ "--d": "120ms" } as CSSProperties}
           >
-            Run Claude Code, Codex and more side by side, open source and
-            local-first.
+            Run Claude Code, Codex and Gemini CLI side by side in one
+            open-source desktop app.
           </p>
           <div
             className="cx-actions"
@@ -300,7 +300,7 @@ export default async function Home() {
           <SectionHead
             id="parallel-title"
             title="Run agents in parallel"
-            sub="Each thread gets its own git worktree, so parallel work never lands in the same checkout."
+            sub="Give each thread its own Git worktree to keep parallel changes separate."
           />
           <div className="cx-grid" data-reveal data-stagger>
             <Card

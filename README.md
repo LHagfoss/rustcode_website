@@ -43,3 +43,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Moving to rustcode.download
+
+The default build keeps rustcode.lhagfoss.com canonical. Attach both domains
+to the same Vercel project. Once https://rustcode.download serves the app
+with a valid certificate, set NEXT_PUBLIC_RUSTCODE_DOWNLOAD=1 in Vercel
+production and redeploy. This updates canonical links, structured data,
+robots.txt, the sitemap and installer commands together.
+
+Check that an old /docs/install?ref=test URL returns 308 with the same path
+and query on the new host. Keep the old host attached for existing links,
+OAuth client metadata and installer URLs. Both installers should still return
+307 to the matching GitHub script. Verify both properties in Search Console,
+submit the new sitemap and use Change of Address for the old site.
