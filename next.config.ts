@@ -21,11 +21,21 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1920, 2400, 2880],
   },
   async redirects() {
-    return ["install.sh", "install.ps1"].map((file) => ({
+    const installers = ["install.sh", "install.ps1"].map((file) => ({
       source: `/${file}`,
       destination: `${INSTALLER_BASE}/${file}`,
       permanent: false,
     }));
+    if (process.env.NEXT_PUBLIC_RUSTCODE_DOWNLOAD !== "1") return installers;
+    return [
+      ...installers,
+      {
+        source: "/:path((?!oauth/|_next/|api/).*)",
+        has: [{ type: "host", value: "rustcode[.]lhagfoss[.]com" }],
+        destination: "https://rustcode.download/:path",
+        permanent: true,
+      },
+    ];
   },
 };
 

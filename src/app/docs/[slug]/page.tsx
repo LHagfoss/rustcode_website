@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import { siteUrl } from "../../site";
 import { SiteFrame } from "../../site-shell";
 import { docPages, docSourceUrl, findDoc, getDocHtml } from "../docs";
+import { guides } from "../guides";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return docPages.map((page) => ({ slug: page.slug }));
+  return [...guides, ...docPages].map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({
@@ -18,7 +19,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const doc = findDoc(slug);
+  const guide = guides.find((item) => item.slug === slug);
+  const doc = guide ?? findDoc(slug);
   if (!doc) {
     return {};
   }
@@ -41,11 +43,12 @@ export default async function DocPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const doc = findDoc(slug);
+  const guide = guides.find((item) => item.slug === slug);
+  const doc = guide ?? findDoc(slug);
   if (!doc) {
     notFound();
   }
-  const html = await getDocHtml(slug).catch(() => null);
+  const html = guide ? null : await getDocHtml(slug).catch(() => null);
 
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -78,7 +81,7 @@ export default async function DocPage({
       <div className="wrap doc-layout">
         <nav className="doc-nav" aria-label="Docs">
           <Link href="/docs">All docs</Link>
-          {docPages.map((page) => (
+          {[...guides, ...docPages].map((page) => (
             <Link
               key={page.slug}
               href={`/docs/${page.slug}`}
@@ -94,14 +97,27 @@ export default async function DocPage({
             <p>{doc.description}</p>
             <a
               className="text-link"
-              href={docSourceUrl(slug)}
+              href={guide ? "/docs/install" : docSourceUrl(slug)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              View on GitHub ↗
+              {guide ? "Install RustCode ↗" : "View on GitHub ↗"}
             </a>
           </div>
-          {html ? (
+          {guide ? (
+            <div className="doc-body">
+              {guide.sections.map(([heading, body]) => (
+                <section key={heading}>
+                  <h2>{heading}</h2>
+                  <p>{body}</p>
+                </section>
+              ))}
+              <p>
+                <Link href="/docs/harnesses">Check agent compatibility</Link> ·{" "}
+                <Link href="/docs/permissions">Configure approvals</Link>
+              </p>
+            </div>
+          ) : html ? (
             <div
               className="doc-body"
               // biome-ignore lint/security/noDangerouslySetInnerHtml: rendered from the RustCode repository's own docs
