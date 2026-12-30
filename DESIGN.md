@@ -69,9 +69,9 @@ styled in `src/app/globals.css`.
   edge. Cards share rows through subgrid so the wells line up.
 - **Tinted stage.** The hero screenshot and the install box sit on a full
   container-width slate gradient panel.
-- **One big wordmark.** The only large type is the footer's "RustCode",
-  full-bleed and cut off at the baseline, filled with a light-to-shadow
-  gradient and a soft white highlight. It is decoration (`aria-hidden`).
+- **Quiet footer.** The small brand mark and tagline on the left, three short
+  link columns on the right, then a ruled line with the copyright and view
+  count. No oversized wordmark.
 - **Left-aligned.** Every heading and lede reads from the left edge.
 - **Mono only for real code**: commands, versions, branch names, platform
   strings.

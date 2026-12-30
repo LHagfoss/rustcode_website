@@ -19,28 +19,26 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: "/", label: "Desktop app" },
       { href: "/tui", label: "Terminal harness" },
+      { href: "/#install", label: "Install" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
       { href: "/docs", label: "Docs" },
       { href: "/changelog", label: "Changelog" },
+      { href: `${githubUrl}/releases`, label: "Releases", external: true },
     ],
   },
   {
-    title: "Project",
+    title: "Open source",
     links: [
       { href: githubUrl, label: "GitHub", external: true },
-      { href: `${githubUrl}/releases`, label: "Releases", external: true },
       {
         href: `${githubUrl}/blob/main/LICENSE`,
-        label: "Apache-2.0",
+        label: "Apache-2.0 license",
         external: true,
       },
-    ],
-  },
-  {
-    title: "Install",
-    links: [
-      { href: "/#install", label: "macOS · Linux" },
-      { href: "/#install", label: "Windows" },
-      { href: "/tui#install", label: "Terminal harness" },
     ],
   },
 ];
@@ -92,13 +90,8 @@ export async function SiteFrame({
           </div>
         </div>
         <div className="wrap footer-bottom">
-          <span>
-            © {new Date().getFullYear()} RustCode · Apache-2.0
-            <PageViews />
-          </span>
-        </div>
-        <div className="footer-wordmark" aria-hidden="true">
-          RustCode
+          <span>© {new Date().getFullYear()} RustCode</span>
+          <PageViews />
         </div>
       </footer>
     </div>
