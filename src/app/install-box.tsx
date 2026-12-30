@@ -2,6 +2,8 @@
 
 import { type ReactNode, useId, useState } from "react";
 
+import { siteUrl } from "./site";
+
 type Installer = {
   id: string;
   label: string;
@@ -12,17 +14,17 @@ const installers: readonly Installer[] = [
   {
     id: "macos",
     label: "macOS",
-    command: "curl -fsSL https://rustcode.lhagfoss.com/install.sh | bash",
+    command: `curl -fsSL ${siteUrl}/install.sh | bash`,
   },
   {
     id: "linux",
     label: "Linux",
-    command: "curl -fsSL https://rustcode.lhagfoss.com/install.sh | bash",
+    command: `curl -fsSL ${siteUrl}/install.sh | bash`,
   },
   {
     id: "windows",
     label: "Windows",
-    command: "irm https://rustcode.lhagfoss.com/install.ps1 | iex",
+    command: `irm ${siteUrl}/install.ps1 | iex`,
   },
 ];
 

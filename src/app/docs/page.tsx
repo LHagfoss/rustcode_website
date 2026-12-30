@@ -3,12 +3,13 @@ import Link from "next/link";
 import { githubUrl, siteUrl } from "../site";
 import { SiteFrame } from "../site-shell";
 import { docPages } from "./docs";
+import { guides } from "./guides";
 
 const description =
   "Documentation for RustCode, the agentic development environment (ADE): install it, run Claude Code, Codex, Gemini CLI, OpenCode and Pi, and configure the app and rc CLI.";
 
 export const metadata: Metadata = {
-  title: "Docs",
+  title: "Desktop app and CLI documentation",
   description,
   alternates: { canonical: "/docs" },
   openGraph: {
@@ -36,7 +37,7 @@ export default function DocsIndex() {
           </a>
         </div>
         <ul className="doc-index">
-          {docPages.map((page) => (
+          {[...guides, ...docPages].map((page) => (
             <li key={page.slug}>
               <Link href={`/docs/${page.slug}`}>
                 <strong>{page.title}</strong>

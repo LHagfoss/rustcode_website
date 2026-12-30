@@ -2,7 +2,13 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { githubUrl, siteDescription, siteName, siteUrl } from "./site";
+import {
+  githubUrl,
+  siteDescription,
+  siteName,
+  siteTitle,
+  siteUrl,
+} from "./site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +23,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "RustCode — Agentic development environment (ADE)",
+    default: siteTitle,
     template: "%s | RustCode",
   },
   description: siteDescription,
@@ -44,7 +50,7 @@ export const metadata: Metadata = {
     apple: "/images/rustcode-logo.png",
   },
   openGraph: {
-    title: "RustCode — Agentic development environment (ADE)",
+    title: siteTitle,
     description: siteDescription,
     url: siteUrl,
     siteName,
@@ -61,7 +67,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RustCode — Agentic development environment (ADE)",
+    title: siteTitle,
     description: siteDescription,
     images: ["/opengraph-image"],
   },

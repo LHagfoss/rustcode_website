@@ -26,6 +26,9 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
     title: "Resources",
     links: [
       { href: "/docs", label: "Docs" },
+      { href: "/docs/claude-code-gui", label: "Claude Code GUI" },
+      { href: "/docs/codex-gui", label: "Codex GUI" },
+      { href: "/docs/parallel-agents", label: "Parallel agents" },
       { href: "/changelog", label: "Changelog" },
       { href: `${githubUrl}/releases`, label: "Releases", external: true },
     ],
