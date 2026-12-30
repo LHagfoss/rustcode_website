@@ -1461,8 +1461,8 @@ a.product-card:hover .product-link {
   display: flex;
   justify-content: space-between;
   gap: 48px;
-  padding-top: 56px;
-  padding-bottom: 48px;
+  padding-top: 64px;
+  padding-bottom: 72px;
 }
 
 .footer-brand p {
@@ -1511,34 +1511,6 @@ a.product-card:hover .product-link {
   padding-bottom: 28px;
   color: var(--quiet);
   font-size: 13px;
-}
-
-.footer-wordmark {
-  overflow: hidden;
-  height: 0.82em;
-  margin-top: 40px;
-  background:
-    radial-gradient(
-      38% 42% at 50% 18%,
-      rgba(255, 255, 255, 0.75),
-      transparent 72%
-    ),
-    linear-gradient(180deg, #c9ced4 18%, #7d858e 42%, #30353b 70%, #0b0c0e 96%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  font-size: clamp(88px, 22.5vw, 330px);
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-}
-
-.page-views:not(:empty)::before {
-  content: " · ";
 }
 
 .footer-bottom::before {
