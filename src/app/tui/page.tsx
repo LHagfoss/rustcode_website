@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import appThread from "../../../public/images/app-thread.png";
 import tui from "../../../public/images/tui.png";
-import { CtaBlock } from "../cta";
-import { FeatureCard } from "../feature-card";
 import { InstallBox } from "../install-box";
 import { getReleases } from "../releases";
 import { githubUrl, siteUrl } from "../site";
@@ -42,247 +38,84 @@ export const metadata: Metadata = {
   },
 };
 
-function PromptIcon() {
-  return (
-    <svg
-      className="mini-icon"
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m4.5 5 3.5 3-3.5 3M9 11h3" />
-    </svg>
-  );
-}
-
 export default async function TuiPage() {
   const { version } = await getReleases().catch(() => ({ version: null }));
 
   return (
     <SiteFrame current="/tui">
-      <div className="wrap">
-        <section className="hero" aria-labelledby="tui-title">
-          <div className="hero-main">
-            <h1 id="tui-title">The same agent, in your terminal.</h1>
-            <p className="hero-lede">
-              <code>rustcode</code> is the terminal UI the installer puts next
-              to the app. It runs the built-in harness on any model you have
-              configured, including local ones through Ollama, inline by default
-              and fullscreen when you want it.
+      <section className="hero wrap" aria-labelledby="tui-title">
+        <h1 id="tui-title">The same agent, in your terminal</h1>
+        <p className="hero-sub">
+          Run the built-in agent on any model you have configured, including
+          local ones through Ollama.
+        </p>
+        <div className="actions">
+          <a className="pill pill-solid" href="#install">
+            Install RustCode
+          </a>
+          <a
+            className="pill pill-line"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View source
+          </a>
+        </div>
+        <div className="shot is-terminal">
+          <Image
+            src={tui}
+            alt="The rustcode terminal UI finishing a thread: the pull request merged and the worktree cleaned up"
+            data-active
+            quality={90}
+            sizes="(min-width: 1240px) 1176px, 95vw"
+            priority
+          />
+        </div>
+      </section>
+
+      <section className="section wrap" aria-labelledby="tui-inline-title">
+        <header className="section-head" data-reveal>
+          <h2 id="tui-inline-title">Fits the way you work</h2>
+        </header>
+        <div className="columns" data-reveal>
+          <div>
+            <h3>Inline by default</h3>
+            <p>
+              Your prompt and scrollback stay in place. Go fullscreen when you
+              want the space.
             </p>
-
-            <InstallBox
-              anchor="install"
-              version={version}
-              note={
-                <>
-                  Installs the <code>rustcode</code> command and the desktop
-                  app. Add <code>--no-app</code> to install the command alone;
-                  Linux ARM64 gets the command only.
-                </>
-              }
-            />
           </div>
-
-          <aside className="hero-side" aria-labelledby="platform-title">
-            <h2 id="platform-title" className="side-title">
-              Runs on
-            </h2>
-            <ul className="harness-list">
-              <li>Linux x86_64</li>
-              <li>Linux ARM64</li>
-              <li>macOS Apple silicon</li>
-              <li>Windows x64</li>
-            </ul>
-            <a
-              className="text-link"
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Source on GitHub
-              <span aria-hidden="true"> ↗</span>
-            </a>
-          </aside>
-        </section>
-      </div>
-
-      <section className="shot-band" aria-label="The RustCode terminal harness">
-        <div className="wrap shot-wrap">
-          <figure className="hero-shot">
-            <div className="shot-frame">
-              <Image
-                src={tui}
-                alt="The rustcode terminal UI finishing a thread: the pull request merged and the worktree cleaned up"
-                quality={90}
-                sizes="(min-width: 1280px) 1240px, 100vw"
-                priority
-              />
-            </div>
-            <figcaption>
-              A prompt, the agent&apos;s steps and tool calls, and the input bar
-              at the bottom.
-            </figcaption>
-          </figure>
-          <div className="shot-strip">
-            <span>Inline by default · fullscreen on request</span>
-            <span>Any provider · Ollama · OS sandbox</span>
+          <div>
+            <h3>One-shot prompts</h3>
+            <p>
+              Use <code>--prompt</code> to ask once and get back to your shell.
+            </p>
+          </div>
+          <div>
+            <h3>Sandboxed commands</h3>
+            <p>Commands run inside an OS sandbox, with any provider.</p>
           </div>
         </div>
       </section>
 
-      <div className="wrap">
-        <section className="parallel" aria-labelledby="tui-parallel-title">
-          <div className="split">
-            <h2 id="tui-parallel-title">Inline, not a takeover.</h2>
-            <p>
-              The UI draws in the pane you started it from and leaves your shell
-              history where it was. Fullscreen is opt-in for when the
-              conversation needs the whole window.
-            </p>
-          </div>
-
-          <div className="feature-row">
-            <FeatureCard
-              title="Inline by default"
-              tile={
-                <div className="mini mini-terminal">
-                  <div className="mini-term-bar">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="mini-term-line">
-                    <span className="mini-prompt">$</span> rustcode
-                  </div>
-                  <div className="mini-term-line is-muted">
-                    › explain this codebase
-                  </div>
-                  <div className="mini-term-cursor" />
-                </div>
-              }
-            >
-              Your prompt and scrollback stay in place. Fullscreen only when you
-              ask for it.
-            </FeatureCard>
-
-            <FeatureCard
-              title="Three entry points"
-              tile={
-                <div className="mini mini-entries">
-                  <div className="mini-entry">
-                    <PromptIcon />
-                    <code>rustcode</code>
-                    <span className="mini-chip">UI</span>
-                  </div>
-                  <div className="mini-entry">
-                    <PromptIcon />
-                    <code>--prompt &quot;…&quot;</code>
-                    <span className="mini-chip">one-shot</span>
-                  </div>
-                  <div className="mini-entry">
-                    <PromptIcon />
-                    <code>--acp</code>
-                    <span className="mini-chip">stdio</span>
-                  </div>
-                </div>
-              }
-            >
-              The UI, one prompt on the built-in harness, or ACP over stdio for
-              the app.
-            </FeatureCard>
-
-            <FeatureCard
-              title="Any model you have"
-              tile={
-                <div className="mini mini-models">
-                  <div className="mini-chips">
-                    <span className="mini-chip is-strong">OpenAI</span>
-                    <span className="mini-chip">Anthropic</span>
-                    <span className="mini-chip">Ollama</span>
-                  </div>
-                  <div className="mini-line w-80" />
-                  <div className="mini-line w-45" />
-                  <div className="mini-saved">
-                    <span className="mini-dot" />
-                    local model · sandboxed
-                  </div>
-                </div>
-              }
-            >
-              Bring your own provider, key or local model. Commands run inside
-              an OS sandbox.
-            </FeatureCard>
-          </div>
-        </section>
-
-        <section className="surfaces" aria-labelledby="tui-surfaces-title">
-          <div className="section-heading">
-            <h2 id="tui-surfaces-title">One installer, both surfaces.</h2>
-            <p>
-              The terminal harness and the desktop app share one core and one
-              command.
-            </p>
-          </div>
-
-          <div className="product-grid">
-            <Link className="product-card" href="/">
-              <div className="product-media">
-                <Image
-                  src={appThread}
-                  alt=""
-                  quality={90}
-                  sizes="(min-width: 860px) 540px, 100vw"
-                />
-              </div>
-              <div className="product-copy">
-                <h3>The desktop ADE</h3>
-                <p>
-                  Threads, worktrees, approvals and review, with every agent in
-                  one sidebar.
-                </p>
-                <span className="product-link">Open the app page →</span>
-              </div>
-            </Link>
-
-            <article className="product-card" aria-current="page">
-              <div className="product-media">
-                <Image
-                  src={tui}
-                  alt=""
-                  quality={90}
-                  sizes="(min-width: 860px) 540px, 100vw"
-                />
-              </div>
-              <div className="product-copy">
-                <h3>The same agent, inline</h3>
-                <p>
-                  Inline by default, fullscreen when you want it, on any model
-                  you have configured.
-                </p>
-                <span className="product-link">On this page</span>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <CtaBlock
-          id="tui-cta"
+      <section
+        className="section wrap split is-install"
+        aria-labelledby="tui-cta-title"
+      >
+        <header className="section-head">
+          <h2 id="tui-cta-title">Install RustCode</h2>
+          <p>
+            The command comes with the desktop app. Prefer only the terminal?
+            Add <code>--no-app</code>.
+          </p>
+        </header>
+        <InstallBox
+          anchor="install"
           version={version}
-          title="Put the command on your machine."
-          copy="One installer, both surfaces. Add --no-app if the terminal is all you want."
-          note={
-            <>
-              Installs the <code>rustcode</code> command and the desktop app.
-              Linux ARM64 gets the command only.
-            </>
-          }
+          note="macOS Apple silicon, Linux x86_64 and Windows x64. Linux ARM64 gets the command only."
         />
-      </div>
+      </section>
     </SiteFrame>
   );
 }

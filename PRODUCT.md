@@ -66,7 +66,7 @@ ADE and the installed, optional `rustcode` terminal harness.
 - Name: RustCode. Voice: calm, concrete, developer-to-developer.
 - Binding: the identity comes from the logo: block-built "rc" mark, slate
   blue and warm off-white on near-black, square crisp geometry.
-- Binding from the brief: dark-mode UI, restrained accent, imagery showing the
+- Binding from the brief: dark UI by default with a light option, restrained accent, imagery showing the
   desktop ADE (`/`) and the optional terminal harness (`/tui`).
 - Assets: `public/images/rustcode-logo.png` (icon), `app-thread.png`,
   `app-dashboard.png`, `app-jobs.png` (desktop app screenshots), and `tui.png` (terminal harness
@@ -96,7 +96,7 @@ ADE and the installed, optional `rustcode` terminal harness.
 
 ## Accessibility & Inclusion
 
-Body/secondary text ≥ 4.5:1 contrast on the dark ground, visible keyboard
+Body/secondary text ≥ 4.5:1 contrast in both themes, visible keyboard
 focus, semantic HTML, `prefers-reduced-motion` respected (the screenshot reveal
 and hover transitions switch off under it). No product-specific a11y standard
 was stated by the user.
