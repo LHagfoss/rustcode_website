@@ -1,6 +1,6 @@
 ---
 name: RustCode
-description: Dark, precise marketing site for RustCode, the agentic development environment (ADE), and its terminal harness. Identity taken from the block-built "rc" logo.
+description: Calm, precise marketing site for RustCode, the agentic development environment (ADE), and its terminal harness. Identity taken from the block-built "rc" logo.
 colors:
   ground: "#0d0d0f"
   band: "#111114"
@@ -51,61 +51,40 @@ square, crisp geometry, warm paper-coloured text instead of cool white, and
 slate as the only hue. No component library: every control is semantic HTML
 styled in `src/app/globals.css`.
 
+## Themes
+
+Dark is the default. The header toggle saves `rustcode-theme` in localStorage
+and `theme.ts` restores it in `<head>` before the first paint. Both palettes
+are tokens at the top of `globals.css` (`:root` and
+`:root[data-theme="light"]`). Components use tokens, never raw colours.
+Screenshots stay dark in both themes because they show the real app.
+
 ## Rules
 
-- **Slate is structure, light slate is signal.** `--slate` fills the logo's r,
-  list markers, release bullets and text selection. `--accent` (a lighter
-  slate that clears 4.5:1) is for links, the active tab bar, the `$` prompt
-  and the copied state. No other hue.
-- **Quiet type.** Headings are regular weight (around 420), small and
-  two-tone: the title in paper, the line under it in `--muted` at the same
-  size. No giant bold display type on the homepage. The layout follows
-  cursor.com/product.
-- **Pills for actions, square for panels.** Buttons and header actions are
-  pills (solid paper, or a 1px outline). Cards are 4px, app windows 8-10px.
-- **Cards with wells.** Feature rows are three cards: title, one muted line,
-  an optional accent link, then a slate-tinted well holding a crop of the app
-  (a mini window or a real screenshot) that runs off its right and bottom
-  edge. Cards share rows through subgrid so the wells line up.
-- **Tinted stage.** The hero screenshot and the install box sit on a full
-  container-width slate gradient panel.
-- **One big wordmark.** The only large type is the footer's "RustCode",
-  full-bleed and cut off at the baseline, filled with a light-to-shadow
-  gradient and a soft white highlight. It is decoration (`aria-hidden`).
-- **Left-aligned.** Every heading and lede reads from the left edge.
-- **Mono only for real code**: commands, versions, branch names, platform
-  strings.
-- **Little motion.** The hero rises in once on load and sections fade up
-  16px as they scroll in. Everything else is short colour transitions. All of it switches off under `prefers-reduced-motion`.
-- **Real product only.** Screenshots from the app and terminal; no mockups,
-  testimonials, logos or invented numbers.
-
-## Components
-
-- **Brand mark:** `brand-mark.tsx`, the logo's rectangles as a crisp SVG.
-- **Install box:** surface panel with text tabs (2px accent bar under the
-  active one), a recessed command well, and a Copy button that fills with
-  the accent once copied. Errors show inline in `--error`.
-- **Feature column:** a mini UI tile on `--band` above a title and two lines
-  of copy.
-- **FAQ:** native `<details>` with a drawn plus/minus.
-- **Changelog:** a two-column ruled list, tag and date on the left, notes with
-  square slate bullets on the right.
+- **One idea per section.** A heading, one short line and at most one visual.
+  No grids of mini app windows. Sections sit 120-208px apart.
+- **Slate is structure, light slate is signal.** `--slate` fills the logo's r
+  and list markers. `--accent` is for links, the active install tab and
+  running status.
+- **Quiet type.** Headings are regular weight (420), the line under them is
+  smaller and in `--muted`. Everything reads from the left edge.
+- **Pills for actions, 20px panels for content.**
+- **Nothing covers the product.** No tooltips, docks or timers over
+  screenshots.
+- **Interactions change in place.** They never move the page. Hover, focus and
+  click give the same result, and the selection stays on leave. Hover
+  selection waits 90ms so crossing a row doesn't trigger it.
+- **Little motion.** Short fades only, all off under
+  `prefers-reduced-motion`.
+- **Real product only.** Screenshots come from the app and terminal. The
+  thread and approval examples are illustrative and run nothing. No
+  testimonials or invented numbers.
+- **One big wordmark** in the footer, with a reflection that follows the
+  mouse.
 
 ## Homepage
 
-A split hero on a faint grid: on the left a pill with the six harness marks
-stacked (real logos from `harness-icons.tsx`, the same set the desktop app
-bundles) above a left-aligned headline whose last line is muted; on the right
-the subhead, a filled blue primary button (`.btn-primary`, the one place a
-saturated blue is used) and a ghost Source button. Under it, `AppShowcase`: a
-window of real app screenshots (Threads / Dashboard / Jobs) with a floating dock:
-a dot per view, the active one a labelled pill that fills over 7s, then the
-next view slides and un-blurs in. Hover or off-screen pauses it; picking a
-dot or the arrow keys stops it; reduced motion never starts it.
-Below: a six-cell ruled harness row with a checklist footer, two split
-feature sections with small illustrative UI cards (threads + worktrees;
-diff review + approval), an open-source terminal card with real build
-commands beside a checklist, and a centred closing CTA holding the install
-box. Testimonials are deliberately absent: no invented proof. Homepage
-tokens are neutral (near-black `#050506`, `#f5f5f5` text, 8px/12px radii).
+Hero with real screenshots behind plain tabs, a row of harness logos, the
+thread example (`thread-demo.tsx`), the approval example
+(`approval-demo.tsx`), three text columns and the install box. `/tui` uses the
+same sections and classes.

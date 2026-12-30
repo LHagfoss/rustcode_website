@@ -11,14 +11,6 @@ export function ScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    for (const target of targets) {
-      target
-        .querySelectorAll<HTMLElement>("[data-stagger] > *")
-        .forEach((child, index) => {
-          child.style.setProperty("--i", String(index));
-        });
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

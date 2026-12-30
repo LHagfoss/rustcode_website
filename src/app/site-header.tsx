@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "./brand-mark";
 import { githubUrl } from "./site";
+import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
   { href: "/", label: "App" },
@@ -34,37 +35,14 @@ export function SiteHeader({
 }) {
   const installHref =
     current === "/changelog" || current === "/docs" ? "/#install" : "#install";
-  const headerRef = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
 
-  // Scroll state + a progress hairline driven by a CSS variable.
   useEffect(() => {
-    const header = headerRef.current;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrolled(y > 24);
-      header?.style.setProperty(
-        "--progress",
-        String(max > 0 ? Math.min(1, y / max) : 0),
-      );
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
+    const update = () => setScrolled(window.scrollY > 24);
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   useEffect(() => {
@@ -76,20 +54,8 @@ export function SiteHeader({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  function movePill(target: HTMLElement | null) {
-    const nav = navRef.current;
-    if (!nav || !target) {
-      setPill(null);
-      return;
-    }
-    const a = nav.getBoundingClientRect();
-    const b = target.getBoundingClientRect();
-    setPill({ x: b.left - a.left, w: b.width });
-  }
-
   return (
     <header
-      ref={headerRef}
       className="site-header"
       data-scrolled={scrolled || undefined}
       data-open={open || undefined}
@@ -117,33 +83,12 @@ export function SiteHeader({
           )}
         </div>
 
-        <nav
-          ref={navRef}
-          className="site-nav"
-          aria-label="Main"
-          onMouseLeave={() => setPill(null)}
-        >
-          <span
-            className="nav-pill"
-            aria-hidden="true"
-            data-visible={pill ? true : undefined}
-            style={
-              pill
-                ? ({
-                    "--pill-x": `${pill.x}px`,
-                    "--pill-w": `${pill.w}px`,
-                  } as CSSProperties)
-                : undefined
-            }
-          />
+        <nav className="site-nav" aria-label="Main">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={current === item.href ? "page" : undefined}
-              onMouseEnter={(event) => movePill(event.currentTarget)}
-              onFocus={(event) => movePill(event.currentTarget)}
-              onBlur={() => setPill(null)}
             >
               {item.label}
             </Link>
@@ -151,28 +96,18 @@ export function SiteHeader({
         </nav>
 
         <div className="header-actions">
+          <ThemeToggle />
           <a
-            className="gh-button"
+            className="icon-button"
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="RustCode on GitHub"
-            data-tip="Source on GitHub"
           >
             <GithubIcon />
           </a>
           <Link className="nav-cta" href={installHref}>
-            <span>Install</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M8 3v9M4.5 8.5L8 12l3.5-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            Install
           </Link>
           <button
             type="button"
@@ -186,18 +121,14 @@ export function SiteHeader({
             <span />
           </button>
         </div>
-
-        <span className="header-progress" aria-hidden="true" />
       </div>
 
       <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
-        {navItems.map((item, index) => (
+        {navItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             aria-current={current === item.href ? "page" : undefined}
-            tabIndex={open ? undefined : -1}
-            style={{ "--i": index } as CSSProperties}
             onClick={() => setOpen(false)}
           >
             {item.label}
